@@ -4,8 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Placemakers</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="favicon.png" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Barlow+Condensed:wght@300;700&family=Barlow:wght@300&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@300&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -39,7 +42,7 @@
       }
 
       .logo-wrap {
-        background: rgb(165, 238, 254);
+        background: white;
         padding: 16px 44px 22px;
         width: min(900px, 90vw);
         opacity: 0;
@@ -47,119 +50,39 @@
         animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
       }
 
-      .logo-text {
-        font-family: "Bebas Neue", sans-serif;
-        font-size: clamp(52px, 10vw, 112px);
-        color: #0a0a0a;
-        letter-spacing: 0.04em;
-        white-space: nowrap;
-        line-height: 1;
-        display: flex;
-        align-items: baseline;
-        justify-content: center;
+      .logo-img {
+        display: block;
+        width: 100%;
+        height: auto;
       }
 
-      .letter {
-        display: inline-block;
-      }
-
-      /* P cycles through: thin → ultra bold → italic-like via font switching */
-      .letter-p {
-        animation: fontCycleP 3s steps(1) infinite;
-      }
-      .letter-m {
-        animation: fontCycleM 3s steps(1) infinite;
-        animation-delay: 1.5s;
-      }
-
-      @keyframes fontCycleP {
-        0% {
-          font-family: "Bebas Neue", sans-serif;
-          font-weight: 400;
-          letter-spacing: 0.04em;
-        }
-        20% {
-          font-family: "Barlow Condensed", sans-serif;
-          font-weight: 700;
-          letter-spacing: -0.02em;
-        }
-        40% {
-          font-family: "Anton", sans-serif;
-          font-weight: 400;
-          letter-spacing: 0.08em;
-        }
-        60% {
-          font-family: "Barlow Condensed", sans-serif;
-          font-weight: 300;
-          letter-spacing: 0.12em;
-        }
-        80% {
-          font-family: "Bebas Neue", sans-serif;
-          font-weight: 400;
-          letter-spacing: -0.03em;
-        }
-        100% {
-          font-family: "Bebas Neue", sans-serif;
-          font-weight: 400;
-          letter-spacing: 0.04em;
-        }
-      }
-
-      @keyframes fontCycleM {
-        0% {
-          font-family: "Bebas Neue", sans-serif;
-          font-weight: 400;
-          letter-spacing: 0.04em;
-        }
-        20% {
-          font-family: "Anton", sans-serif;
-          font-weight: 400;
-          letter-spacing: 0.1em;
-        }
-        40% {
-          font-family: "Barlow Condensed", sans-serif;
-          font-weight: 300;
-          letter-spacing: 0.14em;
-        }
-        60% {
-          font-family: "Barlow Condensed", sans-serif;
-          font-weight: 700;
-          letter-spacing: -0.03em;
-        }
-        80% {
-          font-family: "Bebas Neue", sans-serif;
-          font-weight: 400;
-          letter-spacing: 0.04em;
-        }
-        100% {
-          font-family: "Bebas Neue", sans-serif;
-          font-weight: 400;
-          letter-spacing: 0.04em;
-        }
-      }
-
-      .bottom {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
+      .lake-wrap {
+        display: block;
+        background: #fff;
+        padding: 16px 44px 22px;
         width: min(900px, 90vw);
         opacity: 0;
-        animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+        transform: translateY(24px);
+        animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+        transition: opacity 0.2s;
+      }
+      .lake-wrap:hover {
+        opacity: 0.85;
       }
 
-      .coming-soon {
-        font-size: clamp(13px, 1.8vw, 19px);
-        font-weight: 300;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: #fff;
+      .lake-img {
+        display: block;
+        width: 100%;
+        height: auto;
       }
 
       .contact {
-        text-align: right;
+        text-align: center;
         font-size: clamp(12px, 1.3vw, 15px);
         font-weight: 300;
         line-height: 1.9;
+        opacity: 0;
+        animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
       }
 
       .contact a {
@@ -180,14 +103,8 @@
       }
 
       @media (max-width: 600px) {
-        .bottom {
-          flex-direction: column;
-          gap: 20px;
-        }
-        .contact {
-          text-align: left;
-        }
-        .logo-wrap {
+        .logo-wrap,
+        .lake-wrap {
           padding: 12px 20px 16px;
         }
         .center {
@@ -199,21 +116,19 @@
   <body>
     <div class="center">
       <div class="logo-wrap">
-        <div class="logo-text">
-          <span class="letter letter-p">P</span><span class="letter">L</span
-          ><span class="letter">A</span><span class="letter">C</span
-          ><span class="letter">E</span><span class="letter letter-m">M</span
-          ><span class="letter">A</span><span class="letter">K</span
-          ><span class="letter">E</span><span class="letter">R</span
-          ><span class="letter">S</span>
-        </div>
+        <img class="logo-img" src="placemakers.jpeg" alt="Placemakers" />
       </div>
-      <div class="bottom">
-        <div class="coming-soon">Coming Soon</div>
-        <div class="contact">
-          <a href="tel:+995577502442">+995 577 50 24 42</a>
-          <a href="mailto:info@placemakers.ge">info@placemakers.ge</a>
-        </div>
+      <a
+        class="lake-wrap"
+        href="https://thelake.ge/"
+        target="_blank"
+        rel="noopener"
+      >
+        <img class="lake-img" src="thelake.jpeg" alt="The Lake by Placemakers" />
+      </a>
+      <div class="contact">
+        <a href="tel:+995511553333">+995 511 55 33 33</a>
+        <a href="mailto:info@placemakers.ge">info@placemakers.ge</a>
       </div>
     </div>
   </body>
